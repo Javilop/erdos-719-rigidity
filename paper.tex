@@ -1,0 +1,570 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=32mm,right=32mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,multirow,xcolor,fancyhdr}
+\usepackage{fontspec,tikz}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Rigidity and two weak rows in triple covers},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\linespread{1.29}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719-rigidity}{\texttt{github.com/Javilop/erdos-719-rigidity}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erdős Problem 719}}
+\fancyhead[R]{\small\color{ink}Packing and covering}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 18 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hole}{\mathcal D}
+\newcommand{\db}[2]{\binom{#1}{#2}}
+\newcommand{\ol}{\mathbin{\backslash}}
+\newcommand{\K}{K_{r+1}^{(r)}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\Kf}{K_4}
+\newcommand{\M}{\mathcal M}
+\newcommand{\J}{\mathcal J}
+\newcommand{\om}{\mathbin{\backslash}}
+\newcommand{\newsec}[2]{\newpage\sect{#1}{#2}}
+\newcommand{\tta}{\mathcal T}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}
+Rigidity and two weak rows\\in triple covers\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 18 December 2026\par
+\medskip
+\heading{Abstract}
+For a family of four-sets, fix a maximum packing with no
+repeated triple. Call a packed member weak if it has at most
+one private replacement. We prove that the triple covering
+number is at most three times the packing number if there are
+at most two weak rows. With at most one, equality requires
+a union of complete five-point blocks separated on triples.
+The proof transfers the cost of a triple to a different
+packed member. It uses no exhaustive computation.
+
+\sect{1}{The result}
+Let $\F$ be any finite family of distinct four-sets. Call a
+triple a face. Two members \emph{touch} if they share a face,
+including when they coincide. Otherwise they \emph{avoid} each
+other. Write $\tau$ for the minimum number of faces covering
+$\F$ by inclusion.
+
+Let $M$ be a maximum packing of pairwise avoiding members,
+called rows, and let $m=\nu=|M|$. The owners of $T$ are the
+rows it touches. A member outside $M$ with just one owner
+is \emph{private} to that row. Let $p$ count the \emph{weak}
+rows, those with at most one private member each. Call the
+other rows rich.
+
+\heading{Theorem 1}
+For every such packing,
+\[
+ \tau\le
+ \begin{cases}
+  3m &\text{if }p=0,\\
+  3m+p-2 &\text{if }p\ge1 .
+ \end{cases}
+\]
+If $p\le1$, equality $\tau=3m$ holds precisely when $\F$ is
+the union of the complete families of four-sets on $m$
+five-point supports, any two of which intersect in at most
+two points.
+
+\newsec{2}{Reduction to one weak row}
+Let $W$ be the set of weak rows. Put $R=M\ol W$ and let
+$\HH$ consist of the members avoiding all of $W$. Write
+$q=|R|$.
+
+\heading{Deleting whole neighborhoods}
+For any $B\subseteq M$, retaining just those members avoiding
+every row in $B$ leaves a maximum packing $M\ol B$. A larger
+one would extend by $B$. The private members at each remaining
+row are unchanged, since the deleted members had an owner in
+$B$ and none of those retained did.
+
+Consequently $R$ is a maximum packing of $\HH$, all of whose
+rows are rich. Each deleted row can be handled by its four
+faces. If $p\ge1$, the assertion for one weak row implies the
+bound for all $p$ by deleting $p-1$ weak rows:
+\[
+         4(p-1)+3(m-p+1)-1=3m+p-2.
+\]
+
+It therefore suffices to classify equality when all rows are rich
+and prove the strict bound when one row is weak. In the latter
+case any saving of two in $\HH$ already suffices:
+\[
+                        4+(3q-2)=3m-1 .
+\]
+Our first task will be to force such a saving.
+
+\heading{Relation to other bounds}
+Davis and contributors~\cite{exch,multi} use private replacements
+in the clique decomposition problem. Earlier estimates
+in~\cite[Lemma 6]{four} and~\cite[Theorem 1]{two} give, in
+particular, $\tau\le3m+p$ here. The results in~\cite{one,ins}
+allow other patterns of exceptional rows under contact
+conditions. The bound for $p\le2$ here places no restriction
+on those contacts or on the number of rich rows with only two
+private members.
+
+\newsec{3}{Options at an uncovered member}
+We work in $\HH$ with packing $R$. Write $+$ and $-$ for
+insertion and deletion of a point. Every $T\in\HH\ol R$
+has an owner by maximality. Its owners have the form
+\[
+                        V_i=T-a_i+x_i.
+\]
+The omissions $a_i$ are distinct and the new points $x_i$
+are distinct, by packing. In particular there are at most
+four owners.
+
+An option at $i$ is a private member of $V_i$ avoiding $T$.
+If there is a simultaneous choice of pairwise avoiding options,
+delete all owners and insert $T$ and these options. This
+increases the packing by one, since each option avoids all
+rows except its owner.
+
+\heading{Choice lemma}
+At each of at most four owners, suppose there is at least one
+option. An option is isolated if it avoids every option at every
+other owner. Disregard owners with an isolated option. If all
+remaining owners except at most one have at least two options
+each, there is a simultaneous choice.
+
+This is the selection result of~\cite[Lemma 3]{one}. We use it also
+on any subset of the owners. The proof there only compares the listed owners and their private options,
+before the final increase of the packing. Equivalently, one can
+restrict the row and option lists in the selection argument.
+An isolated option can always be put back.
+
+\heading{Application}
+We will buy faces covering every row. At a hypothetical uncovered
+member outside the packing, we exhibit options at its owners.
+Where the choice lemma applies, the increase just described
+proves that this uncovered member cannot exist.
+
+\newsec{4}{Books and tops}
+At a rich row $V$, any two private members touch, since
+otherwise the two could replace $V$. Mark $a\in V$ when
+some private member has the form $V-a+h$.
+
+\heading{One mark}
+If the only mark is $d$, put $B=V-d$. All private members
+then have the form $B+e$. Call this a book. There are at least
+two distinct tips $e$.
+
+\heading{At least two marks}
+Two private members with different deletions have to add the
+same point in order to touch. Comparing every other private
+member with at least one of these two gives a common tip $h_V$.
+Write $J_V=V+h_V$ for the support of the row and call the five
+four-subsets of $J_V$ its top. A row with $j$ marks in this
+case will be called a $j$-mark row.
+
+On a five-point support any two of the five members share
+a triple. So we can cover a top with three faces by taking
+two pairs and a singleton. We can prescribe any two distinct
+triples of the support within that price. Each covers two members,
+and distinct triples cover at least three members between them.
+One further face suffices.
+
+\heading{Options outside the top}
+If $T$ touches $V$ and is outside its top, then $T=V-b+x$
+with $x\notin J_V$. It touches a private member $V-a+h_V$
+exactly when $a=b$. Consequently every such $T$ has at least
+$j-1$ options at a $j$-mark row. At a two-mark row, buying
+both marked faces $V-a$ makes both options available whenever
+$T$ goes uncovered.
+
+\newsec{5}{A saving of two from a book}
+Suppose there is a book. At one chosen book buy its base $B$
+alone. This costs one face and covers the row and every private
+member. An uncovered neighbor at this row has the form
+$V-b+x$ with $b\in B$, so it can touch only the private member
+with tip $x$, if present. At least one option survives.
+
+At every other book with at least three tips do the same, leaving
+at least two options. At a remaining book $V=B+d$ with two
+tips $e,f$, buy $B$. For distinct $b,c\in B$ look for a row
+\[
+                   (V\ol\{b,c\})\cup\{e,f\}\in R .
+\]
+There is at most one such pair, as all candidates contain
+$d,e,f$. If there is one, also buy $V-b,V-c$.
+
+\heading{Why the one remaining option is isolated}
+At such a remaining two-tip book, suppose an uncovered neighbor
+touches the private member with tip $e$. Write
+$B=\{b,c,g\}$ and $T=V-b+e$. Since $V-b$ was not bought,
+$b$ belongs to no pair of the displayed kind.
+
+Every other owner of $T$ avoids both $V$ and $B+e$.
+Consequently it omits neither $e$ nor $d$ from $T$, and up
+to swapping $c,g$ it is $\{d,g,e,t\}$, with $t$ outside
+$V+e$. We have $t\ne f$ by the choice of $b$. Thus this
+owner meets $B+f$ in at most one point. All its private
+members meet $B+f$ in at most two. The argument for $f$ is
+the same.
+
+At rows with tops buy a complete cover for three faces,
+including both marked faces at each two-mark row. The choice
+lemma now applies to any uncovered member, the chosen book
+being the only possible exception. The cost is at most $3q-2$.
+
+\newsec{6}{Separating the one-option rows}
+For the rest of the argument assume there are no books in $R$.
+Suppose all rows and all members of $\HH$ lying in any of
+their tops have been covered.
+
+\heading{Lemma 2}
+Consider the two-mark rows at which at least one marked face
+has not been bought. If their tips are pairwise distinct, every
+member of $\HH$ is covered.
+
+\heading{Proof}
+Take a hypothetical uncovered $T$. It is outside all tops.
+At a row $V_i$ with just one option there are two marks, one
+of them the point $x_i$ in the notation $V_i=T-a_i+x_i$.
+The private member
+\[
+                        T-a_i+h_{V_i}
+\]
+touches $T$. Hence $h_{V_i}$ differs from every $x_j$.
+Indeed $h_{V_i}\ne x_i$, and if $h_{V_i}=x_j$ for $j\ne i$
+the displayed private member would touch $V_j$.
+
+Group all owners with this same tip $h=h_{V_i}$. Their options
+have the form
+\[
+                 (T\ol\{a_j,b\})\cup\{x_j,h\}.
+\]
+An option of a different tip cannot touch such an option.
+To see this, the two outside pairs cannot coincide, as
+$h$ is no owner's $x$ and the other tip differs. For a contact
+they must share one outside point and the two omitted pairs
+inside $T$ must coincide. The shared point must then be $x_j$.
+The other option contains $x_j$ and the two retained points
+of $T-a_j$, contradicting privacy against $V_j$.
+
+Each such group has only one owner with a single option.
+Use the choice lemma in each group and then on all remaining
+owners, who each have at least two options. The choices combine
+and increase the packing, a contradiction.\hfill$\square$
+
+\newsec{7}{Transferring a face}
+A three-mark row can be covered for two faces, by pairing
+the row and its three private members. The fifth member of
+its top cannot belong to $\HH$. Each of its faces occurs in
+one of those four members. A second owner would therefore
+touch the row or a private member, and without a second owner
+it would provide a fourth mark.
+
+\heading{A request at a two-mark row}
+Write $V=\{a,b,x,y\}$ with marks $a,b$ and tip $h$.
+The row and its two private members are covered by
+$V-a,V-b$. The other two members of its top are
+\[
+                        abhx,\qquad abhy ,
+\]
+where strings denote sets. If either is in $\HH$, it has
+another owner $Z$. That owner must contain $abh$. Indeed
+each of the other three faces of the member occurs in $V$
+or one of the private members of $V$.
+
+The owner $Z$ is unique since the rows are packed. If both
+members are present the same owner works for both. In this
+case, or if just one is present, draw an arrow
+\[
+                  V\longrightarrow Z
+                 \qquad\text{requesting the face }abh .
+\]
+There are no loops and each two-mark row has at most one
+outgoing arrow. We have
+\[
+                               h_Z\ne h_V
+\]
+because $h_V$ belongs to $Z$.
+
+\heading{The saving}
+To save one at $V$, transfer this payment to $Z$ if needed.
+When $V$ itself receives no request it simply buys $V-a,V-b$.
+If it receives one requested face of $V$, buy that face
+and $xyh$, the face common to its two private members. This
+still costs only two. The latter choice can leave a single
+option outside the top, which is why the tips matter.
+
+\newsec{8}{Two transfers always fit}
+The following rule also allows larger sets of senders.
+
+\heading{Lemma 3}
+Suppose every rich row has a top. Choose any set $D$ of
+two-mark rows and send each of their requests, when present.
+Count a repeated request for the same face at the same row
+only once. Assume
+\begin{itemize}
+\item each row in $D$ receives at most one request, and every
+other row at most two,
+\item the two-mark rows receiving requests have pairwise
+distinct tips.
+\end{itemize}
+Then $\tau(\HH)\le3q-|D|$.
+
+\heading{Proof}
+Use the two-face rule of Section~7 at the senders. At each
+other row cover its whole top with three faces incorporating
+the requests. A two-mark row receiving no request takes
+both marked faces as part of this purchase. Every member
+of $\HH$ lying in any top is covered, including the extra
+members at the senders by the requested faces. Now apply
+Lemma~2.\hfill$\square$
+
+\heading{Corollary 4}
+If there are two or more rows with two marks each then
+$\tau(\HH)\le3q-2$.
+
+\heading{Proof}
+If no arrow joins two rows with two marks each, choose any two of them
+as senders. Otherwise take an arrow $V\to Z$ between such
+rows and choose exactly $V,Z$. The only requests are at
+$Z$ and possibly the target $Y$ of $Z$.
+
+We have $Y\ne Z$, and $Y=V$ is allowed. No row receives
+more than one request. When $Y$ exists its tip differs
+from that of $Z$, since $Y$ contains $h_Z$. This is precisely
+the separation needed in Lemma~3.\hfill$\square$
+
+\newsec{9}{The last support configurations}
+Suppose there is at most one two-mark row $V$ and all other
+rows have four marks. Here and below $V$ can be absent.
+Every member of $\HH$ lies in one of the tops. Otherwise
+it would leave at least three options at every owner except
+possibly $V$, where at least one would survive. This contradicts
+the choice lemma.
+
+Join two rows if their supports share a triple. An edge saves
+one face, since a shared triple can be prescribed in the covers
+of both supports. Two distinct edges save two. Choose a shared
+triple per edge and prescribe both at a common endpoint if
+there is one. If the two triples coincide, the same triple is
+used by at least three rows, again saving at least two.
+
+If $V$ exists and is isolated, its top has no extra member in
+$\HH$, by Section~7. Its two marked faces suffice, giving a
+saving of one independent of the savings on any edges elsewhere.
+
+\heading{Equality in the rich part}
+Together with Sections~5--8 this proves $\tau(\HH)\le3q$.
+Indeed a book or two two-mark rows save two. In the remaining
+cases a three-mark row saves one by Section~7, taking ordinary
+three-face covers elsewhere with both marked faces bought
+at a two-mark row. The choice lemma applies by Section~4.
+
+Thus equality requires that all the rows have four marks and
+that their supports be disjoint on triples. These supports
+contribute their full tops, and the tops exhaust $\HH$.
+Conversely each full top needs three faces, since each face
+covers at most two of the five members. With no shared triple
+the costs add. This proves the classification when $p=0$,
+including the empty family.
+
+\newsec{10}{One weak row and a protected discount}
+Suppose $U$ is the only weak row. As explained in Section~2,
+we are done if two faces can be saved in $\HH$. We may
+therefore assume there is no book in $R$ and at most one
+two-mark row.
+
+\heading{A three-mark row $X$}
+At $X$ take the two-face cover from Section~7. We shall
+protect this saving by sending no demands from $U$ to $X$.
+
+Choose $d\in U$, avoiding the point deleted by the private
+member of $U$ if one exists. If $|X\cap U|=2$, also require
+$d\in X\cap U$. There are at least two candidates before the
+possible exclusion. Buy the three faces of $U$ other than
+$U-d$.
+
+Every member touching $U$ still to be paid for has the form
+$T=U-d+w$ and has another owner $Y\in R$, since no private
+member at $U$ was left out. Two distinct owners of $T$ share
+exactly two points. Hence $Y\ne X$, as a common pair
+$X\cap U$ would contain $d$, which is absent from $T$.
+Assign $T$ to one such $Y$ and request at $Y$ the face
+\[
+                            (U\cap Y)+w .
+\]
+This is a face of $Y$, and there are at most two such faces
+at any $Y$, since $w$ is one of the two points in $Y\ol U$.
+
+Buy a three-face cover of every top other than that of $X$,
+honoring all requests. The choice lemma covers the rest of
+$\HH$, since at most one two-mark row can supply only one
+option. The total is at most
+\[
+                             3+3q-1=3m-1 .
+\]
+
+\newsec{11}{Removing one support from consideration}
+It remains to consider the situation of Section~9, with $U$
+the only weak row. Suppose first that there is a two-mark row
+or a shared triple. We may assume the savings in Section~9
+do not reach two. They do reach one, and we take such a cover
+of $\HH$.
+
+There is a row $Z\in R$ whose removal from consideration
+leaves only four-mark rows with supports pairwise disjoint
+on triples. Indeed there is at most one edge in the support
+graph. If there is a two-mark row it must be incident to any
+such edge, by the separate saving for an isolated two-mark
+row. Use this row as $Z$ if it exists. Otherwise use either
+endpoint of the edge.
+
+At $U$ buy two distinct faces containing $U\cap Z$. This
+is possible since $|U\cap Z|\le2$. Any member touching both
+rows contains their common pair and one further point of $U$,
+so is covered. If there is no common pair, no member can
+touch both.
+
+\heading{The last payment}
+Suppose two remaining members $T,S$ avoid one another.
+They touch $U$ and avoid $Z$. In each remaining full top
+they each meet the support in at most three points, since
+every member of that top is a row or a private member and
+so avoids $U$. Each of $T,S$ therefore touches at most two
+of its five members. Choose one member avoiding both.
+
+These choices avoid each other by separation of the supports.
+They also avoid $Z$ since each is a row or a private member
+of a different row. With $Z,T,S$ this gives
+$(q-1)+3>m$ members of a packing, a contradiction.
+
+Thus the remaining members touch pairwise. They omit at most
+two different points of $U$. If both occur, all add the same
+point, by comparing with a member of the other kind. In either
+case one common face finishes, for at most $3m-1$ faces.
+
+\newsec{12}{The separated full tops}
+Finally all the rows in $R$ have four marks and the supports
+are disjoint on triples. By the same choice among five members
+as in Section~11, any two members touching $U$ touch one
+another. Otherwise choose a member avoiding both in each
+of the $q$ tops and obtain a packing of size $q+2$.
+
+If the members touching $U$ all contain a common face, buy
+it. This includes the case when $U$ is alone. Otherwise,
+as in Section~4, all neighbors of $U$ have the form
+$U-a+w$ with a common tip $w$.
+
+Every such neighbor other than a private member at $U$ also
+touches a row $Y\in R$, and the face common to that neighbor
+and $Y$ is
+\[
+                            (U\cap Y)+w .
+\]
+This requires at most one prescription at $Y$, however many
+neighbors it owns. The three-face covers of the full tops
+can meet all these prescriptions. A single additional face
+covers $U$ and its at most one private member. In either
+case the cost is at most $3q+1=3m-2$.
+
+This proves the strict bound with one weak row. Section~2
+extends the result to all $p$ and Section~9 proves the equality
+classification.\hfill$\square$
+
+\heading{Example of reciprocal transfers}
+Take the rows $0123,0145$ and add
+\[
+                  1234,\ 0234,\ 1245,\ 0245,\ 0124 .
+\]
+The two tops on $01234$ and $01245$ contain the whole family,
+so the packing is maximum. Both rows have marks $0,1$.
+The member $0124$ requests $014$ at the second row and
+$012$ at the first. The two other payments are $234,245$.
+Thus four triples suffice.
+
+\newsec{13}{Application and checks}
+For a triple system $G$ on $n$ points with $a$ edges take
+$\F$ to be its tetrahedra, identified with their four-point
+supports. The rows of a packing correspond to edge-disjoint
+tetrahedra. Deleting a face cover gives a tetrahedron-free
+triple system, so $a-\tau\le\ex_3(n,K_4^{(3)})$.
+If some maximum packing has at most two weak rows, Theorem~1
+therefore gives
+\[
+                    a-3m\le\ex_3(n,K_4^{(3)}) .
+\]
+Taking the $m$ tetrahedra and all remaining edges as single
+pieces proves the Erdős--Sauer bound~\cite{er,bloom} in this
+class. The theorem concerns the factor three in the four-set
+case of~\cite[Conjecture 1.10]{az}. The hypotheses for that
+factor restrict the inputs.
+
+\heading{Code}
+The proofs use no enumeration. The article, source, cover
+constructor and tests are at
+\begin{center}
+\repo
+\end{center}
+Run \texttt{python3 -B checks/verify.py} from the root.
+The checks include all families containing a fixed normalized
+maximum packing on six points and all families on eight points
+with a given maximum packing of size two, up to relabeling the
+packing. The latter test enumerates private lists by pairwise
+contact and tries every subset of the common neighbors. A
+separate search excludes larger packings.
+
+The tests check $47\,467$ constructed covers, including further
+top configurations, random samples and examples. In the
+$27\,444$ tests with no weak rows, a separate minimization
+also checks the equality criterion. Counts include repetitions.
+
+\heading{Authorship}
+Javi Lopez directed the investigation with extensive assistance
+from OpenAI Codex for the arguments, literature searches, code,
+tests, writing and revision. The author takes responsibility
+for the result.
+
+\newpage
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{8pt}
+\bibitem{az} R. Aharoni and S. Zerbib.
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture}.
+arXiv:1611.07497.
+\bibitem{bloom} T. F. Bloom (ed.).
+\href{https://www.erdosproblems.com/719}{Erdős Problems, problem 719}.
+\bibitem{exch} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/EXCHANGES.md}{Two reductions for the exact Erdős--Sauer problem}, 12 December 2026.
+\bibitem{multi} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/f52a94a8521f3c746e514e5f06e9d9279bb65230/docs/research-results/erdos-sauer-multiplicity/MULTIPLICITY.md}{The Erdős--Sauer bound at multiplicity three and up to order $r\log r$}, 12 December 2026.
+\bibitem{er} P. Erdős.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\bibitem{four} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-link-covers/blob/055b73d370aba5a876f3db7c966438d5b02333a7/paper.pdf}{Pair covers of triples and triple covers of four-sets}.
+17 December 2026, Sections 10--11.
+\bibitem{two} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-two-replacements/blob/01b4d012cbb1bac2886cdc617f5d31caaa56d991/paper.pdf}{Two private replacements in every rank}.
+18 December 2026. \href{https://github.com/Javilop/erdos-719-two-replacements/tree/01b4d012cbb1bac2886cdc617f5d31caaa56d991}{Source and formal development}.
+\bibitem{one} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-single-replacements/blob/b705824bd5c0db395b4b46728a6eb608235197f3/paper.pdf}{Single private replacements for four-sets}.
+18 December 2026. \href{https://github.com/Javilop/erdos-719-single-replacements/tree/b705824bd5c0db395b4b46728a6eb608235197f3}{Source and formal selection lemma}.
+\bibitem{ins} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-double-insertions/blob/046ea035ee5aa1128362828fa60ff4b5984aa75f/paper.pdf}{Two simultaneous insertions around a packing row}.
+18 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,25 @@
+six points: packing 1 families 35
+six points: packing 2 families 850
+six points: packing 3 families 4096
+two top lists: intersection 0 tried 4356 kept 4356
+two top lists: intersection 1 tried 3025 kept 3025
+two top lists: intersection 2 tried 9216 kept 898
+sample: maximum packings retained 2241
+eight points: intersection 0 tried 11025 maximum 11025
+eight points: intersection 1 tried 11025 maximum 11025
+eight points: intersection 2 tried 59536 maximum 9908
+examples: 8 covers, reciprocal transfers, 45 double prescriptions
+negative controls rejected: 14
+book 14338
+book/two saved 5909
+rich 27444
+sharp 81
+support 1392
+support/exclude 3546
+support/product 8750
+support/two saved 1
+three 7537
+three/protect 1811
+three/two saved 1
+transfer 4177
+transfer/two saved 5
