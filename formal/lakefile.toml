@@ -1,0 +1,13 @@
+name = "sauer719"
+version = "1.0.0"
+defaultTargets = ["Sauer719"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Sauer719"
+weakLeanArgs = ["-M4096", "-j1", "-DwarningAsError=true"]
+roots = ["Audit", "Base", "Contacts", "Decomposition", "Directions", "ExchangeAdd", "ExchangeContacts", "ExchangePay", "ExchangeShape", "ExchangeTips", "OneDiscount", "OneFourth", "OneGeometry", "OneLone", "OneMixed", "OneRule", "OneSelection", "OneTable", "OrBent", "OrBook", "OrCode", "OrEven", "OrExcess", "OrExchange", "OrGeometry", "OrHall", "OrIsolated", "OrKeep", "OrMenus", "OrOffender", "OrOption", "OrOrient", "OrPair", "OrParity", "OrPick", "OrPieces", "OrPolicy", "OrRates", "OrRebate", "OrRelay", "OrRescue", "OrSymbols", "OrTheorem", "OrTip", "OrTop", "OrTotal", "OrTwoMarks", "Packing", "Pairings", "Regions", "RigArrow", "RigAvoid", "RigBlocks", "RigBookPay", "RigBooks", "RigBoundary", "RigBridge", "RigBudget", "RigClash", "RigClique", "RigComplete", "RigCoupon", "RigDispatch", "RigEdges", "RigEquality", "RigExtra", "RigFan", "RigFive", "RigFree", "RigJoint", "RigKey", "RigLedger", "RigLiteral", "RigLower", "RigMarks", "RigMiddle", "RigOrders", "RigOwners", "RigPaper", "RigPeel", "RigPoor", "RigProtect", "RigPurity", "RigReduced", "RigReplace", "RigRequest", "RigReserve", "RigSender", "RigSeparation", "RigSetup", "RigShort", "RigStrict", "RigTops", "RigTransfer", "RigTwo", "RigWeak", "Statement", "TipDirections"]

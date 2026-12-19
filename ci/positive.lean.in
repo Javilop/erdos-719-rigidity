@@ -1,0 +1,101 @@
+import RigBridge
+
+set_option autoImplicit false
+open Finset Sauer Sauer.Exchanges Sauer.Exchanges.Triples Sauer.Rigidity
+variable {α : Type*} [DecidableEq α] {M F G R C D : Family α}
+variable {U V T P S : Finset α} {tip : Finset α → α}
+
+/- C1. A book supplies two units of saving. -/
+example (m : Data M F) (g : Rich M F) (i : U ∈ M) (n : (marks M F U).card ≤ 1) :
+    Saves M F 2 :=
+  m.save_book g i n
+
+/- C2. Separation extends a payment on the tops to all members. -/
+example (m : Tops M F tip) (l : Inside M F tip C) (s : Separated M F tip C) :
+    Covers F C :=
+  m.paid l s
+
+/- C3. An extra member forces a target row. -/
+example (m : Tops M F tip) (i : U ∈ M) (k : Extra M F tip U T) :
+    ∃ V ∈ M, Arrow M F tip U V :=
+  m.open_arrow i k
+
+/- C4. The saving from a set of senders. -/
+example (m : Tops M F tip) (s : Transfer M F tip D) :
+    Saves M F D.card :=
+  m.save_transfers s
+
+/- C5. Two distinct dual rows suffice. -/
+example (m : Tops M F tip) (i : U ∈ M) (j : V ∈ M)
+    (d : Dual M F U) (e : Dual M F V) (n : U ≠ V) : Saves M F 2 :=
+  m.two i j d e n
+
+/- C6. A full five-point block costs three faces. -/
+example (s : S.card = 5) (c : Uniform 3 C) (h : TotalOn S C) :
+    3 ≤ (within C S).card :=
+  lower_five s c h
+
+/- C7. A four-set outside the support touches at most two of its rows. -/
+example (s : S.card = 5) (n : ¬T ⊆ S) : (blockers S T).card ≤ 2 :=
+  at_most_two s n
+
+/- C8. The protected discount in the presence of a weak row. -/
+example (a : Residue M F U R G) (m : Tops R G tip) (s : Sole R G)
+    (i : V ∈ R) (j : Middle R G V) : Saves M F 1 :=
+  a.middle m s i j
+
+/- C9. At most one exceptional support. -/
+example (a : Residue M F U R G) (m : Tops R G tip) (j : V ∈ R)
+    (z : Pure R G (R.erase V) tip) (q : Saves R G 1) : Saves M F 1 :=
+  a.except m j z q
+
+/- C10. The residual full tops give a stronger saving. -/
+example (a : Residue M F U R G) (m : Tops R G tip) (s : Sole R G)
+    (z : Pure R G R tip) : Saves M F 2 :=
+  a.separated m s z
+
+/- C11. The number of weak rows comes from the actual replacement lists. -/
+example (m : Data M F) : weakRows F M = poor M F :=
+  m.literal
+
+/- C12. Theorem 1 in the literal presentation. -/
+example (u : ∀ T ∈ F, T.card = 4) (m : Largest F M) :
+    CoverCost F (if (weakRows F M).card = 0 then 3 * M.card
+      else 3 * M.card + (weakRows F M).card - 2) ∧
+    ((weakRows F M).card ≤ 1 → (Optimal F (3 * M.card) ↔ BlockFamily F M.card)) :=
+  rigidity u m
+
+/- C13. The number of complete five-point blocks in the equality case. -/
+example (u : ∀ T ∈ F, T.card = 4) (m : Largest F M) (p : (weakRows F M).card ≤ 1) :
+    Optimal F (3 * M.card) ↔ BlockFamily F M.card :=
+  (rigidity u m).2 p
+
+/- C14. The covering implication for at most two weak rows. -/
+example (u : ∀ T ∈ F, T.card = 4) (m : Largest F M) (e : (weakRows F M).card ≤ 2) :
+    ∃ C : Family α, (∀ S ∈ C, S.card = 3) ∧ (∀ T ∈ F, ∃ S ∈ C, S ⊆ T) ∧
+      C.card ≤ 3 * M.card :=
+  cover_at_most_two u m e
+
+/- C15. The decomposition inequality for systems of triples. -/
+example (n : ℕ) (H : Family (Fin n)) (h : H.IsUniform 3)
+    (p : ∃ M, Largest (simplices H 3) M ∧ (weakRows (simplices H 3) M).card ≤ 2) :
+    ∃ D : Family (Fin n), H.IsCompleteHypergraphDecomposition 3 D ∧
+      D.card ≤ Hypergraph.cliqueExtremalNumber n 3 4 :=
+  erdos_719_rigidity n H h p
+
+/- C16. The extremal bound in the literal upstream conclusion. -/
+example :
+    ∀ r : ℕ, 2 ≤ r → ∀ (n : ℕ) (H : Finset (Finset (Fin n))),
+      r = 3 → (∃ M, Largest (simplices H r) M ∧ (weakRows (simplices H r) M).card ≤ 2) →
+      H.IsUniform r → ∃ D : Finset (Finset (Fin n)),
+        H.IsCompleteHypergraphDecomposition r D ∧
+          D.card ≤ Hypergraph.cliqueExtremalNumber n r (r + 1) :=
+  erdos_719_restricted
+
+/- C17. The extra packing condition in the rank-three specialization. -/
+example (n : ℕ) (H : Finset (Finset (Fin n))) :
+    (∃ M, Largest (simplices H 3) M ∧ (weakRows (simplices H 3) M).card ≤ 2) →
+    H.IsUniform 3 → ∃ D : Finset (Finset (Fin n)),
+      H.IsCompleteHypergraphDecomposition 3 D ∧
+        D.card ≤ Hypergraph.cliqueExtremalNumber n 3 (3 + 1) :=
+  erdos_719_restricted 3 (by decide) n H rfl
